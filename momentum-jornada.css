@@ -41,3 +41,23 @@ main{padding-bottom:calc(135px + env(safe-area-inset-bottom))}
 @media(max-width:680px){.jr-grid{grid-template-columns:1fr}.jr-profile{grid-template-columns:72px 1fr}.jr-profile .jr-pose{width:72px;height:72px}.jr-card{padding:14px}.mw-friend{--mo-size:77px;right:max(7px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}.mw-bubble{font-size:11px;max-width:185px}.jr-form label{min-width:100%}}
 @media(prefers-reduced-motion:reduce){.mo-pose,.jr-bar i{animation:none!important;transition:none!important}}
 #jr-custom-wrap[hidden],#jr-support-box[hidden]{display:none!important}
+#free{margin-top:16px;background:linear-gradient(125deg,#192c24,#141b24 65%)}
+#free-stats,#free-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));gap:12px;margin:16px 0}
+#free-stats{grid-template-columns:repeat(3,1fr);gap:6px}
+#free-stats strong{display:block;color:var(--accent);font-size:26px}
+#free-stats small{color:#cdd8d0}
+#free-year{margin:16px 0}#free-year summary{cursor:pointer;font-weight:700}
+#free-year .jr-actions{align-items:center}
+.free-month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:#10161f;border-radius:14px;padding:9px;text-align:center}
+.free-month strong{grid-column:1/-1;text-align:left;text-transform:capitalize;margin:5px}
+.free-month small{color:#aab6bf}
+.free-month button{padding:0;border:1px solid transparent;background:#273341;color:white;border-radius:7px;min-height:33px;font-size:12px}
+.free-month button:disabled{opacity:.37;cursor:default;background:none}
+.free-month [data-mark=win]{background:#294c32;color:#beff97}
+.free-month [data-mark=win]::before{content:'✓'}
+.free-month [data-mark=reset]{background:#493625;color:#ffdc96}
+.free-month [data-mark=reset]::before{content:'↺'}
+.free-month button[aria-current]{border-color:var(--accent)}
+.free-dialog{background:#19212c;color:white;border:1px solid #41564a;border-radius:16px;max-width:90vw}
+.free-dialog::backdrop{background:#000a}.free-dialog button{display:block;width:100%;margin:8px 0}
+#free-shield details{scroll-margin-top:20px}

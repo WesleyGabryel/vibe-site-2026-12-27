@@ -1,6 +1,57 @@
 [
   {
-    "id":1,"priority":1,"action":{"type":"block"},
-    "condition":{"regexFilter":"^https?://([^/?#@]+\\.)?(xxx|porn|sex|adult)(:[0-9]+)?([/?#]|$)","resourceTypes":["main_frame","sub_frame"]}
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "^https?://([^/?#@]+\\.)?(xxx|porn|sex|adult)(:[0-9]+)?([/?#]|$)",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "pornhub.com",
+        "xvideos.com",
+        "xnxx.com",
+        "xhamster.com",
+        "redtube.com",
+        "youporn.com",
+        "tube8.com",
+        "spankbang.com",
+        "porntrex.com",
+        "beeg.com",
+        "brazzers.com",
+        "chaturbate.com",
+        "stripchat.com",
+        "cam4.com",
+        "livejasmin.com",
+        "pornhub.org",
+        "rule34.xxx",
+        "pornhat.com",
+        "porn.com",
+        "pornmd.com",
+        "eporner.com",
+        "hclips.com",
+        "tnaflix.com",
+        "youjizz.com",
+        "motherless.com",
+        "porntube.com",
+        "sex.com",
+        "xvideos.red",
+        "pornhubpremium.com",
+        "xhamsterlive.com"
+      ]
+    }
   }
 ]
