@@ -1,11 +1,11 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), storageKey='momentum-financas-v1';
-const banks=['BTG Pactual','Nubank','Mercado Pago','Banco Inter','Itaú','Bradesco','Banco do Brasil','Caixa Econômica Federal','Santander','C6 Bank','PicPay','PagBank','Sofisa Direto','Daycoval','Neon','XP Investimentos','Rico','Clear','Genial Investimentos','Banco Safra','Banco Pan','Banco BMG','Banco Original','Sicoob','Sicredi','Wise','Revolut','Interactive Brokers','Charles Schwab','Fidelity','Vanguard','JPMorgan Chase','Bank of America','Citibank','HSBC','Barclays','Deutsche Bank','UBS','Outro / Personalizado'];
+const banks=['BTG Investimentos','BTG Pactual','Nubank','Mercado Pago','Banco Inter','Itaú','Bradesco','Banco do Brasil','Caixa Econômica Federal','Santander','C6 Bank','PicPay','PagBank','Sofisa Direto','Daycoval','Neon','XP Investimentos','Rico','Clear','Genial Investimentos','Banco Safra','Banco Pan','Banco BMG','Banco Original','Sicoob','Sicredi','Wise','Revolut','Interactive Brokers','Charles Schwab','Fidelity','Vanguard','JPMorgan Chase','Bank of America','Citibank','HSBC','Barclays','Deutsche Bank','UBS','Outro / Personalizado'];
 let data;try{data=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{data={}}
 if(!Array.isArray(data.items))data.items=[];
 if(!Array.isArray(data.snapshots))data.snapshots=[];
-data.goalMonth=Number(data.goalMonth)||0;data.goalYear=Number(data.goalYear)||0;
+data.goalMonth=Number(data.goalMonth)||0;data.goalYear=Number(data.goalYear)||0;data.goalLife=Number(data.goalLife)||0;
 const brl=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
 const pct=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(n||0)+'%';
 const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(data))}catch(e){alert('Não foi possível salvar no navegador. Faça backup dos dados.')}};
@@ -24,7 +24,7 @@ function estimate(item){
 function render(){
  const total=data.items.reduce((s,x)=>s+x.amount,0),d=data.items.reduce((s,x)=>s+estimate(x).daily,0),m=data.items.reduce((s,x)=>s+estimate(x).month,0),y=data.items.reduce((s,x)=>s+estimate(x).year,0);
  $('fin-total').textContent=brl(total);$('fin-daily').textContent=brl(d);$('fin-month').textContent=brl(m);$('fin-year').textContent=brl(y);
- $('fin-goal-month').value=data.goalMonth||'';$('fin-goal-year').value=data.goalYear||'';
+ $('fin-life-target').value=data.goalLife||'';$('fin-life-label').textContent=data.goalLife?'Objetivo: '+brl(data.goalLife):'Defina sua grande meta';$('fin-life-progress').textContent=data.goalLife?brl(total)+' acumulados • '+brl(Math.max(0,data.goalLife-total))+' restantes • '+pct(total/data.goalLife*100)+' concluídos':'Escolha um valor para começar';$('fin-progress-life').style.width=(data.goalLife?Math.min(100,total/data.goalLife*100):0)+'%';$('fin-goal-month').value=data.goalMonth||'';$('fin-goal-year').value=data.goalYear||'';
  $('fin-goal-month-label').textContent=data.goalMonth?brl(total)+' / '+brl(data.goalMonth):'Defina sua meta mensal';
  $('fin-goal-year-label').textContent=data.goalYear?brl(total)+' / '+brl(data.goalYear):'Defina sua meta anual';
  $('fin-progress-month').style.width=(data.goalMonth?Math.min(100,total/data.goalMonth*100):0)+'%';
@@ -34,10 +34,10 @@ function render(){
  for(const item of data.items){
   const card=document.createElement('article');card.className='fin-investment';
   const info=document.createElement('div');info.className='fin-investment-info';
-  const title=document.createElement('strong');title.textContent=item.bank;
+  const title=document.createElement('strong');title.textContent=(item.name?item.name+' · ':'')+item.bank;
   const detail=document.createElement('span');detail.textContent=item.type+' • '+(item.type==='CDI'?pct(item.cdiPercent)+' do CDI (CDI informado: '+pct(item.cdiRate)+' a.a.)':pct(item.rate)+' a.a.')+' • '+brl(item.amount);
   const projection=document.createElement('small');projection.textContent='Projeção de 30 dias: '+brl(estimate(item).month);
-  info.append(title,detail,projection);
+  const balance=document.createElement('small');balance.textContent='Saldo bruto: '+brl(item.amount)+(item.net!==null&&item.net!==undefined?' • Saldo líquido: '+brl(item.net):'')+(item.maturity?' • Vencimento: '+new Date(item.maturity+'T12:00:00').toLocaleDateString('pt-BR'):'');info.append(title,detail,balance,projection);
   const del=document.createElement('button');del.className='fin-remove';del.type='button';del.textContent='Excluir';del.setAttribute('aria-label','Excluir investimento em '+item.bank);del.onclick=()=>{if(!confirm('Excluir este investimento?'))return;data.items=data.items.filter(x=>x.id!==item.id);save();render()};
   card.append(info,del);list.append(card);
  }
@@ -62,8 +62,9 @@ $('fin-form').onsubmit=e=>{
  e.preventDefault();const bank=select.value==='Outro / Personalizado'?$('fin-custom').value.trim():select.value,type=$('fin-type').value,amount=n($('fin-amount').value),rate=n($('fin-rate').value),cdiRate=n($('fin-cdi-rate').value),cdiPercent=n($('fin-cdi-percent').value);
  if(!bank||!Number.isFinite(amount)||amount<=0||amount>1e12||[rate,cdiRate,cdiPercent].some(v=>!Number.isFinite(v))){alert('Confira banco, valores e taxas.');return}
  if((type==='CDI'&&(cdiRate<0||cdiPercent<0||cdiPercent>1000))||(type!=='CDI'&&(rate<=-100||rate>1000))){alert('Taxa fora dos limites aceitos.');return}
- data.items.push({id:crypto.randomUUID(),bank,type,amount,rate,cdiRate,cdiPercent});save();$('fin-form').reset();$('fin-custom').hidden=true;$('fin-cdi-wrap').hidden=false;$('fin-rate-wrap').hidden=true;$('fin-type').onchange();render();
+ const netRaw=$('fin-net').value.trim(),net=netRaw===''?null:n(netRaw),maturity=$('fin-maturity').value,name=$('fin-name').value.trim();if(net!==null&&(!Number.isFinite(net)||net<0)){alert('Saldo líquido inválido');return}data.items.push({id:crypto.randomUUID(),bank,type,amount,net,maturity,name,rate,cdiRate,cdiPercent});save();$('fin-form').reset();$('fin-custom').hidden=true;$('fin-cdi-wrap').hidden=false;$('fin-rate-wrap').hidden=true;$('fin-type').onchange();render();
 };
+$('fin-life-form').onsubmit=e=>{e.preventDefault();const target=n($('fin-life-target').value);if(!Number.isFinite(target)||target<=0){alert('Informe uma meta maior que zero');return}data.goalLife=target;save();render()};
 $('fin-goals-form').onsubmit=e=>{e.preventDefault();const m=n($('fin-goal-month').value||0),y=n($('fin-goal-year').value||0);if(m<0||y<0||!Number.isFinite(m)||!Number.isFinite(y))return;data.goalMonth=m;data.goalYear=y;save();render()};
 $('fin-snapshot-form').onsubmit=e=>{e.preventDefault();const amount=n($('fin-snapshot').value);if(!Number.isFinite(amount)||amount<0)return;const date=dateStr();data.snapshots=data.snapshots.filter(x=>x.date!==date);data.snapshots.push({date,amount});save();$('fin-snapshot').value='';render()};
 $('fin-export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='momentum-investimentos-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
