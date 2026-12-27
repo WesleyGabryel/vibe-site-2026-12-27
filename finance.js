@@ -14,7 +14,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const n=v=>Number(String(v).replace(',','.'));
 const select=$('fin-bank');banks.forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;select.append(o)});
 select.onchange=()=>{$('fin-custom').hidden=select.value!=='Outro / Personalizado'};
-$('fin-type').onchange=()=>{$('fin-cdi-wrap').hidden=$('fin-type').value!=='CDI';$('fin-rate-wrap').hidden=$('fin-type').value==='CDI'};
+$('fin-type').onchange=()=>{const cdi=$('fin-type').value==='CDI';$('fin-cdi-wrap').hidden=!cdi;$('fin-rate-wrap').hidden=cdi;$('fin-cdi-rate').required=cdi;$('fin-cdi-percent').required=cdi;$('fin-rate').required=!cdi};
 function estimate(item){
  const base=item.type==='CDI'?item.cdiRate*item.cdiPercent/100:item.rate;
  // Projeção simplificada, taxa anual constante, capitalização diária em 365 dias.
@@ -62,7 +62,7 @@ $('fin-form').onsubmit=e=>{
  e.preventDefault();const bank=select.value==='Outro / Personalizado'?$('fin-custom').value.trim():select.value,type=$('fin-type').value,amount=n($('fin-amount').value),rate=n($('fin-rate').value),cdiRate=n($('fin-cdi-rate').value),cdiPercent=n($('fin-cdi-percent').value);
  if(!bank||!Number.isFinite(amount)||amount<=0||amount>1e12||[rate,cdiRate,cdiPercent].some(v=>!Number.isFinite(v))){alert('Confira banco, valores e taxas.');return}
  if((type==='CDI'&&(cdiRate<0||cdiPercent<0||cdiPercent>1000))||(type!=='CDI'&&(rate<=-100||rate>1000))){alert('Taxa fora dos limites aceitos.');return}
- data.items.push({id:crypto.randomUUID(),bank,type,amount,rate,cdiRate,cdiPercent});save();$('fin-form').reset();$('fin-custom').hidden=true;$('fin-cdi-wrap').hidden=false;$('fin-rate-wrap').hidden=true;render();
+ data.items.push({id:crypto.randomUUID(),bank,type,amount,rate,cdiRate,cdiPercent});save();$('fin-form').reset();$('fin-custom').hidden=true;$('fin-cdi-wrap').hidden=false;$('fin-rate-wrap').hidden=true;$('fin-type').onchange();render();
 };
 $('fin-goals-form').onsubmit=e=>{e.preventDefault();const m=n($('fin-goal-month').value||0),y=n($('fin-goal-year').value||0);if(m<0||y<0||!Number.isFinite(m)||!Number.isFinite(y))return;data.goalMonth=m;data.goalYear=y;save();render()};
 $('fin-snapshot-form').onsubmit=e=>{e.preventDefault();const amount=n($('fin-snapshot').value);if(!Number.isFinite(amount)||amount<0)return;const date=dateStr();data.snapshots=data.snapshots.filter(x=>x.date!==date);data.snapshots.push({date,amount});save();$('fin-snapshot').value='';render()};
