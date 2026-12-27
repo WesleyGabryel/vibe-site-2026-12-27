@@ -4,6 +4,11 @@
 const el=id=>document.getElementById(id);
 const cfg=window.MOMENTUM_SUPABASE||{};
 const status=el('cloud-status');
+const showApp=()=>document.body.classList.add('authenticated');
+const showLogin=()=>document.body.classList.remove('authenticated');
+let mode='signin';
+function setMode(next){mode=next;const forgot=next==='forgot';el('auth-tabs').hidden=forgot;el('auth-tab-signin').classList.toggle('active',next==='signin');el('auth-tab-signup').classList.toggle('active',next==='signup');el('auth-password').hidden=forgot;el('auth-password-label').hidden=forgot;el('auth-password').required=!forgot;el('auth-forgot').hidden=next!=='signin';el('auth-back').hidden=!forgot;el('auth-title').textContent=forgot?'Recuperar senha':next==='signup'?'Crie sua conta.':'Bem-vindo de volta.';el('auth-subtitle').textContent=forgot?'Enviaremos um link para redefinir sua senha.':next==='signup'?'Uma conta para guardar seus investimentos, metas e tarefas.':'Entre para acessar seu painel e seus dados.';el('auth-submit').textContent=forgot?'Enviar link de recuperação':next==='signup'?'Criar minha conta →':'Entrar no Momentum →';setStatus('')}
+el('auth-tab-signin').onclick=()=>setMode('signin');el('auth-tab-signup').onclick=()=>setMode('signup');el('auth-forgot').onclick=()=>setMode('forgot');el('auth-back').onclick=()=>setMode('signin');
 const setStatus=s=>{status.textContent=s};
 if(!cfg.url||!cfg.anonKey||cfg.url.includes('SEU_PROJETO')){
  setStatus('Nuvem ainda não configurada. Seus dados continuam salvos neste navegador.');
@@ -48,23 +53,21 @@ const original=Storage.prototype.setItem;
 Storage.prototype.setItem=function(key,value){original.call(this,key,value);if(this===localStorage&&keys.includes(key))schedule()};
 el('auth-form').onsubmit=async e=>{
  e.preventDefault();const email=el('auth-email').value.trim(),password=el('auth-password').value;
- if(!email||password.length<6){setStatus('Informe e-mail e senha com pelo menos 6 caracteres.');return}
+ if(!email||(mode!=='forgot'&&password.length<6)){setStatus('Informe e-mail e senha com pelo menos 6 caracteres.');return}
  setStatus('Conectando…');
- const {error}=el('auth-mode').value==='signup'?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});
+ const {error}=mode==='forgot'?await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}):mode==='signup'?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});
  if(error){setStatus(error.message);return}
- if(el('auth-mode').value==='signup')setStatus('Conta criada. Verifique seu e-mail se a confirmação estiver habilitada.');
+ if(mode==='signup')setStatus('Conta criada! Confira seu e-mail para confirmar, se solicitado.');if(mode==='forgot')setStatus('Se esse e-mail estiver cadastrado, você receberá um link de recuperação.');
 };
-el('auth-logout').onclick=async()=>{await client.auth.signOut();user=null;el('auth-logout').hidden=true;setStatus('Você saiu da conta. Dados locais preservados.');};
+el('auth-logout').onclick=async()=>{await client.auth.signOut();user=null;showLogin();setStatus('Você saiu da conta.');};
 client.auth.onAuthStateChange((_event,session)=>{
  const newUser=session?.user||null;
  if(newUser?.id===user?.id)return;
  user=newUser;
- el('auth-logout').hidden=!user;
- el('auth-form').hidden=!!user;
- if(user){setStatus('Conectado como '+user.email);setTimeout(load,0)}
- else setStatus('Entre na sua conta para sincronizar automaticamente.');
+ if(user){el('account-email').textContent=user.email;showApp();setStatus('Conectado como '+user.email);setTimeout(load,0)}
+ else {showLogin();setStatus('Entre na sua conta para continuar.');}
 });
 const {data:{session}}=await client.auth.getSession();
-if(session?.user){user=session.user;el('auth-form').hidden=true;el('auth-logout').hidden=false;await load()}
+if(session?.user){user=session.user;el('account-email').textContent=user.email;showApp();await load()}
 else setStatus('Entre na sua conta para sincronizar automaticamente.');
 })();
