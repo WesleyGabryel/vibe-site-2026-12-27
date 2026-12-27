@@ -1,6 +1,5 @@
-// Cole SOMENTE a URL do projeto e a chave PUBLICÁVEL (anon/publishable).
-// Nunca coloque senha, service_role ou secret key neste arquivo.
+// Public Supabase project settings. Never store service_role or database passwords here.
 window.MOMENTUM_SUPABASE={
- url:"https://SEU_PROJETO.supabase.co",
- anonKey:"SUA_CHAVE_PUBLICAVEL"
+ url:"https://yweuxtzljfbonpwsjyrm.supabase.co",
+ anonKey:"sb_publishable_KEyKYAEv6AS-6ItppLYZsQ_9EouiLkz"
 };
