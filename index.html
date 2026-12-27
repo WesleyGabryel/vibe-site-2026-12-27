@@ -55,7 +55,7 @@ body.authenticated #login-gate{display:none!important}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0b1016;border:1px solid #303943;padding:5px;border-radius:12px;margin-bottom:22px}
 .auth-tabs button{background:transparent;color:#9ca8b5;border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer}
 .auth-tabs button.active{background:#b5f46b;color:#0d1708}
-#auth-form{display:grid;gap:14px}#auth-name-fields,#auth-confirm-wrap{display:grid;gap:12px}#auth-name-fields[hidden],#auth-confirm-wrap[hidden],#auth-tabs[hidden]{display:none!important}#auth-form label{font-size:12px;font-weight:700;color:#c4ccd7}
+#auth-form{display:grid;gap:14px}#auth-name-fields,#auth-confirm-wrap{display:grid;gap:12px}#auth-name-fields[hidden],#auth-confirm-wrap[hidden],#auth-tabs[hidden],#auth-password[hidden],#auth-password-label[hidden],#auth-forgot[hidden],#auth-back[hidden]{display:none!important}#auth-form label{font-size:12px;font-weight:700;color:#c4ccd7}
 #auth-form input{width:100%;padding:14px;border-radius:11px;background:#0b1016;color:#fff;border:1px solid #374250;outline:none;font-size:15px}
 #auth-form input:focus{border-color:#b5f46b}
 #auth-submit{background:#b5f46b;color:#122008;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:15px;cursor:pointer;margin-top:6px}
@@ -135,4 +135,4 @@ $('fin-snapshot-form').onsubmit=e=>{e.preventDefault();const amount=n($('fin-sna
 
 
 render();
-})();</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-config.js"></script><script src="cloud-auth.js"></script></body></html>
+})();</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-config.js?v=4"></script><script src="cloud-auth.js?v=4"></script></body></html>
