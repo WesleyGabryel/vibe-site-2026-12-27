@@ -7,7 +7,7 @@ const msg=s=>{status.textContent=s};
 const cfg=window.MOMENTUM_SUPABASE||{};
 let client=null, user=null, mode='signin', loading=false, saving=false, timer=null, recoveryEmail='';
 const keys=['momentum-v1','momentum-financas-v1'];
-function showApp(yes){document.body.classList.toggle('authenticated',!!yes)}
+function showApp(yes){window.momentumJourneyAccount=yes?user?.id||null:null;document.body.classList.toggle('authenticated',!!yes);window.dispatchEvent(new CustomEvent('momentum:account',{detail:window.momentumJourneyAccount}))}
 function setMode(next){
  mode=next;
  const signup=next==='signup',forgot=next==='forgot',code=next==='code';

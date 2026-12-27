@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mô Escudo</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><span class="logo">Mô</span><div><h1>Escudo digital</h1><p>Momentum</p></div></header>
+<p id="status" aria-live="polite">Verificando regras...</p>
+<form id="form"><label for="domain">Adicione um domínio que quer bloquear</label><div class="row"><input id="domain" placeholder="exemplo.com" required maxlength="253" autocomplete="off"><button type="submit">Bloquear</button></div></form>
+<ul id="domains"></ul>
+<p class="muted">Bloqueia navegações para domínios configurados e terminações adultas. Use junto ao DNS familiar para ampliar a cobertura. Sem coleta de histórico. Não bloqueia cada conteúdo dentro de apps ou redes sociais.</p>
+<a href="https://developers.cloudflare.com/1.1.1.1/setup/" target="_blank" rel="noopener noreferrer">Configurar DNS familiar</a>
+<script src="popup.js"></script></body></html>

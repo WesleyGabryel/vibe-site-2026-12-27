@@ -1,0 +1,6 @@
+[
+  {
+    "id":1,"priority":1,"action":{"type":"block"},
+    "condition":{"regexFilter":"^https?://([^/?#@]+\\.)?(xxx|porn|sex|adult)(:[0-9]+)?([/?#]|$)","resourceTypes":["main_frame","sub_frame"]}
+  }
+]
