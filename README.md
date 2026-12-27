@@ -1,27 +1,49 @@
-# Momentum — Painel de Produtividade
+<p align="center"><img src="./docs/banner.svg" width="100%" alt="Momentum — Painel pessoal de produtividade, bem-estar e hábitos com metas, Pomodoro, hidratação e o companheiro Mô."></p>
 
-Aplicativo estático para organizar tarefas, acompanhar metas e completar sessões de foco. Substitui a demonstração inicial de frases motivacionais por uma ferramenta útil.
+# Momentum
 
-## Funcionalidades
+Painel pessoal de produtividade, bem-estar e hábitos com metas, Pomodoro, hidratação e o companheiro Mô.
 
-- Tarefas: criar, concluir, excluir e filtrar.
-- Metas: definir objetivo numérico, registrar progresso, diminuir e excluir.
-- Pomodoro: foco de 25 minutos, pausa de 5 minutos e histórico acumulado de sessões concluídas.
-- Painel com indicadores e layout responsivo.
-- Persistência no `localStorage` do navegador. **Não há sincronização entre dispositivos nem backup na nuvem.**
+[![Verificações](https://github.com/WesleyGabryel/vibe-site-2026-12-27/actions/workflows/checks.yml/badge.svg)](https://github.com/WesleyGabryel/vibe-site-2026-12-27/actions/workflows/checks.yml)
 
-## Como usar
+**Tecnologias:** HTML, CSS, JavaScript, Supabase (configuração opcional), extensão Chromium
 
-Abra `index.html` em um navegador ou publique a branch `main` pelo GitHub Pages (Settings → Pages → Deploy from a branch → main / root).
+## Começar
 
-## Limitações
+[Abrir Momentum](https://wesleygabryel.github.io/vibe-site-2026-12-27/)
 
-O cronômetro funciona enquanto a página estiver aberta; fechar ou atualizar a página interrompe a sessão. Dados locais podem ser apagados ao limpar o armazenamento do navegador. Não há login nem backend. Projeto gratuito, sem dependências externas.
+Na raiz, execute:
 
-## Mô e Minha jornada
+```bash
+python3 -m http.server 8080
+```
 
-- O mascote usa as nove expressões anime aprovadas, em um sprite WebP transparente; as reações mudam conforme água, desafios, tarefas, foco, registros e jornada. É responsivo e respeita redução de movimento.
-- Cadastre hábitos personalizados. Confirme a meta do dia manualmente para ganhar 25 XP, uma vez por dia/hábito. A sequência considera os dias consecutivos confirmados; recomeços preservam XP e interrompem a sequência. Arquive/retome os hábitos e apague os dados privados se desejar.
-- Dados da jornada são locais e isolados por ID de conta, sem envio ao Supabase. Não há sincronização entre dispositivos.
-- Escudo digital: instruções do DNS familiar Cloudflare e extensão Chromium disponível no painel (`assets/mo-escudo.zip`). Instale manualmente usando o modo desenvolvedor. A extensão limita-se a terminações adultas e domínios escolhidos pelo usuário; DNS por categoria amplia a cobertura, mas não é infalível. O site não altera configurações externas nem lê histórico de navegação.
-- A jornada não é ferramenta de diagnóstico ou tratamento.
+Abra [http://localhost:8080](http://localhost:8080). Para testar recursos que precisam de HTTPS, use a publicação HTTPS ou localhost.
+
+## O que explorar
+
+- Tarefas, metas, foco e sessões Pomodoro.
+- Hidratação, hábitos, jornada de acompanhamento voluntário e XP.
+- Mô animado com reações às atividades.
+- Registro e organização financeira sem integração bancária.
+- Login/salvamento na nuvem dependem de [configuração do Supabase](./supabase/README.md). O estado sem configuração fica local; a jornada privada permanece local.
+- O escudo digital usa uma extensão Chromium opcional, instalada manualmente, e orientações de DNS. Não há bloqueio universal de todos os navegadores nem comprovação automática de abstinência.
+- Doações via Pix não têm confirmação automática por este site; confirme o destinatário no app do banco antes de concluir.
+
+[Acompanhar versões](https://github.com/WesleyGabryel/vibe-site-2026-12-27/releases)
+
+## Créditos e contexto
+
+Projeto independente; não é tratamento de saúde nem ferramenta de diagnóstico.
+
+## Qualidade
+
+O workflow de [verificações](https://github.com/WesleyGabryel/vibe-site-2026-12-27/actions/workflows/checks.yml) acompanha mudanças no repositório. As verificações automatizadas não equivalem a testes completos de uso.
+
+[Inspecionar o código e histórico](https://github.com/WesleyGabryel/vibe-site-2026-12-27/commits/main) · [Relatar um problema](https://github.com/WesleyGabryel/vibe-site-2026-12-27/issues)
+
+## Mô e privacidade
+
+- A extensão local `assets/mo-escudo.zip` limita domínios e terminações; instruções disponíveis na aplicação. O site não pode impor proteção em outros dispositivos.
+- Registrar a meta do dia é uma ação manual; recomeços não apagam o XP acumulado. A jornada é isolada por conta no navegador.
+- Dados da conta e progresso sincronizável dependem de Supabase. Antes da primeira sincronização, exporte uma cópia dos dados importantes. Consulte [limitações de sincronização](./supabase/README.md).
