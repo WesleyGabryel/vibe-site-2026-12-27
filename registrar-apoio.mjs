@@ -12,6 +12,13 @@ try{
    const date=await ask('Data do crédito (AAAA-MM-DD)');
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date).toISOString().slice(0,10)!==date)throw Error('Data inválida');
    const row={date};
+   if(await ask('A pessoa autorizou publicar o valor no site e no GitHub público? (sim/não)')==='sim'){
+     const raw=await ask('Valor em reais, sem separador de milhar (ex. 0,01 ou 12,50)');
+     if(!/^\d{1,10}([.,]\d{1,2})?$/.test(raw))throw Error('Valor inválido');
+     const [whole,part='']=raw.split(/[.,]/);
+     row.cents=Number(whole)*100+Number(part.padEnd(2,'0'));
+     if(row.cents<1)throw Error('Informe pelo menos um centavo');
+   }
    if(await ask('A pessoa autorizou publicar primeiro e último nome no site e no GitHub público? (sim/não)')==='sim'){
      const parts=(await ask('Nome completo')).split(/\s+/);
      if(parts.length<2||!parts.every(x=>/^[\p{L}\p{M}'’-]+$/u.test(x)))throw Error('Nome inválido');
